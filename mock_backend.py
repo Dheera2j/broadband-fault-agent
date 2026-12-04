@@ -28,7 +28,7 @@ def api_reboot(acct):
     return ok
 
 def init_db():
-    db = sqlite3.connect(":memory:")
+    db = sqlite3.connect(":memory:", check_same_thread=False)
     db.execute("CREATE TABLE tech(id TEXT, name TEXT, zone TEXT, available INT, open_jobs INT)")
     db.executemany("INSERT INTO tech VALUES (?,?,?,?,?)", [
         ("T1", "Suresh", "North", 1, 2), ("T2", "Lakshmi", "North", 1, 0),
