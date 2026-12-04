@@ -21,7 +21,7 @@ if st.button("Run agent"):
         st.subheader("Incident report")
         st.json(out["report"])
         st.subheader("SMS draft")
-        st.code(out["sms"])
+        st.info(out["sms"])
         st.subheader("Dispatch payload")
         st.json(out["action"].get("dispatch") or {"note": "Remote reboot, no dispatch needed"})
         if out["bulk"]:
